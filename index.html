@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ola Of Abj — Abuja's Trusted Tech Marketplace</title>
+<meta name="description" content="Ola Of Abj — premium iPhones, Samsung, laptops, smart watches and accessories. Genuine devices, fast Abuja delivery." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.460.0/lucide.min.js"></script>
+<style>
+  :root{ --blue:#0066FF; --blue-deep:#0047b3; --red:#FF2D2D; --navy:#0F172A;
+    --display:'Bricolage Grotesque',sans-serif; --body:'Manrope',sans-serif; }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;} body{margin:0;}
+  .ola-root{font-family:var(--body); min-height:100vh; transition:background .4s,color .4s; -webkit-font-smoothing:antialiased;}
+  .ola-root[data-dark="true"]{ --bg:#070b16; --bg-2:#0F172A; --surface:rgba(255,255,255,.04); --border:rgba(255,255,255,.08); --text:#eef2ff; --text-dim:#9aa6c2; --shadow:0 18px 50px -20px rgba(0,0,0,.8); --pcard-bg:#0c1426; --hdr:rgba(7,11,22,.72); --wish-bg:rgba(0,0,0,.4); }
+  .ola-root[data-dark="false"]{ --bg:#F8FAFC; --bg-2:#FFFFFF; --surface:#FFFFFF; --border:rgba(15,23,42,.08); --text:#0F172A; --text-dim:#64748b; --shadow:0 18px 50px -24px rgba(15,23,42,.18); --pcard-bg:#eef3fb; --hdr:rgba(248,250,252,.78); --wish-bg:rgba(255,255,255,.85); }
+  .ola-root{color:var(--text); background:var(--bg);}
+  h1,h2,h3,h4{font-family:var(--display); margin:0; letter-spacing:-.02em; line-height:1.05;}
+  p{margin:0;}
+  button{font-family:var(--body); cursor:pointer; border:none; background:none; color:inherit;}
+  a{color:inherit; text-decoration:none;}
+  input,select,textarea{font-family:var(--body);}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 22px;}
+  .btn{display:inline-flex; align-items:center; gap:8px; font-weight:700; border-radius:14px; padding:13px 22px; font-size:14.5px; transition:transform .18s,box-shadow .25s,background .25s,filter .2s; border:1px solid transparent;}
+  .btn:active{transform:scale(.96);}
+  .btn-primary{background:var(--blue); color:#fff; box-shadow:0 12px 30px -10px rgba(0,102,255,.6);}
+  .btn-primary:hover{background:var(--blue-deep);}
+  .btn-red{background:var(--red); color:#fff; box-shadow:0 12px 30px -10px rgba(255,45,45,.5);}
+  .btn-red:hover{filter:brightness(1.08);}
+  .btn-ghost{background:var(--surface); color:var(--text); border:1px solid var(--border);}
+  .btn-ghost:hover{border-color:var(--blue); color:var(--blue);}
+  .btn-sm{padding:8px 14px; font-size:13px; border-radius:11px;}
+  .chip{padding:8px 15px; border-radius:999px; font-size:13px; font-weight:600; border:1px solid var(--border); background:var(--surface); color:var(--text-dim); transition:all .2s; white-space:nowrap;}
+  .chip.active{background:var(--blue); color:#fff; border-color:var(--blue);}
+  .chip:hover{border-color:var(--blue);}
+  .card{background:var(--bg-2); border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow);}
+  .pcard{background:var(--bg-2); border:1px solid var(--border); border-radius:20px; overflow:hidden; transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s,border-color .3s; cursor:pointer;}
+  .pcard:hover{transform:translateY(-6px); box-shadow:var(--shadow); border-color:rgba(0,102,255,.4);}
+  .pcard-img{aspect-ratio:1; display:flex; align-items:center; justify-content:center; font-size:74px; position:relative; background:radial-gradient(120% 90% at 30% 10%,rgba(0,102,255,.14),transparent 55%),radial-gradient(120% 90% at 80% 90%,rgba(255,45,45,.1),transparent 55%),var(--pcard-bg);}
+  .badge{position:absolute; top:12px; left:12px; background:var(--red); color:#fff; font-size:11px; font-weight:800; padding:5px 10px; border-radius:8px; letter-spacing:.03em;}
+  .wish{position:absolute; top:11px; right:11px; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--wish-bg); backdrop-filter:blur(6px); border:1px solid var(--border); transition:all .2s;}
+  .wish:hover{transform:scale(1.12);} .wish.on{color:var(--red);}
+  .hero{position:relative; border-radius:30px; overflow:hidden; padding:64px 52px; background:radial-gradient(110% 140% at 8% 0%,rgba(0,102,255,.85),transparent 50%),radial-gradient(120% 120% at 100% 100%,rgba(255,45,45,.7),transparent 45%),linear-gradient(135deg,#0a1430,#0F172A); color:#fff;}
+  .hero::after{content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:42px 42px; -webkit-mask-image:radial-gradient(80% 80% at 70% 30%,#000,transparent 75%); mask-image:radial-gradient(80% 80% at 70% 30%,#000,transparent 75%); pointer-events:none;}
+  .glow-orb{position:absolute; border-radius:50%; filter:blur(40px); opacity:.55; pointer-events:none;}
+  .hdr{position:sticky; top:0; z-index:50; backdrop-filter:blur(16px); background:var(--hdr); border-bottom:1px solid var(--border);}
+  .navlink{font-weight:600; font-size:14.5px; color:var(--text-dim); padding:6px 0; position:relative; transition:color .2s; cursor:pointer;}
+  .navlink:hover,.navlink.active{color:var(--text);}
+  .navlink.active::after{content:''; position:absolute; bottom:-6px; left:0; right:0; height:2px; background:var(--blue); border-radius:2px;}
+  .logo-mark{width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg,var(--blue),var(--red)); display:flex; align-items:center; justify-content:center; font-family:var(--display); font-weight:800; color:#fff; font-size:20px; box-shadow:0 8px 20px -6px rgba(0,102,255,.6); user-select:none;}
+  .iconbtn{width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--surface); border:1px solid var(--border); color:var(--text); transition:all .2s; position:relative;}
+  .iconbtn:hover{border-color:var(--blue); color:var(--blue);}
+  .cart-count{position:absolute; top:-6px; right:-6px; background:var(--red); color:#fff; font-size:11px; font-weight:800; min-width:19px; height:19px; border-radius:10px; display:flex; align-items:center; justify-content:center; padding:0 4px;}
+  .input{width:100%; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:12px 16px; color:var(--text); font-size:14.5px; outline:none; transition:border-color .2s;}
+  .input:focus{border-color:var(--blue);}
+  .lbl{font-size:13px; font-weight:600; color:var(--text-dim); display:block;}
+  .overlay{position:fixed; inset:0; background:rgba(3,6,14,.6); backdrop-filter:blur(6px); z-index:100; display:flex; align-items:center; justify-content:center; padding:20px; animation:fade .25s;}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes pop{from{opacity:0; transform:translateY(14px) scale(.98)}to{opacity:1; transform:none}}
+  .modal{width:100%; max-width:420px; background:var(--bg-2); border:1px solid var(--border); border-radius:24px; padding:30px; box-shadow:0 40px 80px -30px rgba(0,0,0,.6); animation:pop .3s cubic-bezier(.2,.8,.3,1); max-height:90vh; overflow-y:auto;}
+  @keyframes up{from{opacity:0; transform:translateY(22px)}to{opacity:1; transform:none}}
+  .reveal{animation:up .6s cubic-bezier(.2,.7,.3,1) both;}
+  .stat{padding:22px; border-radius:20px; border:1px solid var(--border); background:var(--bg-2); position:relative; overflow:hidden;}
+  .stat .ic{width:44px; height:44px; border-radius:13px; display:flex; align-items:center; justify-content:center; margin-bottom:14px;}
+  table.tbl{width:100%; border-collapse:collapse; font-size:14px;}
+  table.tbl th{text-align:left; color:var(--text-dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.05em; padding:12px 14px; border-bottom:1px solid var(--border);}
+  table.tbl td{padding:14px; border-bottom:1px solid var(--border);}
+  table.tbl tr:last-child td{border-bottom:none;}
+  .status-pill{font-size:11.5px; font-weight:700; padding:4px 10px; border-radius:999px; display:inline-block;}
+  .whatsapp{position:fixed; bottom:24px; right:24px; width:58px; height:58px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 30px -8px rgba(37,211,102,.6); z-index:60; transition:transform .2s;}
+  .whatsapp:hover{transform:scale(1.08);}
+  .scroll-x::-webkit-scrollbar{height:0;} .scroll-x{scrollbar-width:none;}
+  .grid-products{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px;}
+  .two-col{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:36px; align-items:start;}
+  .cart-col{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:26px;}
+  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .admin-side{width:232px; border-right:1px solid var(--border); padding:18px; background:var(--bg-2); position:sticky; top:74px; height:calc(100vh - 74px); overflow-y:auto;}
+  .admin-navbtn{display:flex; align-items:center; gap:11px; width:100%; padding:11px 13px; border-radius:12px; margin-bottom:4px; font-weight:600; font-size:14px; color:var(--text-dim); transition:all .2s; text-align:left;}
+  .admin-navbtn.active{color:#fff; background:var(--blue);}
+  .toast{position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:13px 22px; border-radius:14px; font-weight:600; font-size:14px; z-index:120; box-shadow:0 16px 40px -12px rgba(0,0,0,.6); display:flex; align-items:center; gap:9px; animation:pop .3s; max-width:90vw;}
+  .receipt{font-family:var(--body);}
+  [data-lucide]{width:1em; height:1em;}
+  .toggle-mob{display:none;}
+  @media(max-width:860px){
+    .hero{padding:44px 26px;} .hide-mob{display:none !important;}
+    .two-col,.cart-col,.form-grid{grid-template-columns:1fr;}
+    .admin-side{display:none;} .toggle-mob{display:flex !important;}
+  }
+  @media print{ .hdr,.whatsapp,.no-print{display:none !important;} .ola-root{background:#fff;color:#000;} }
+</style>
+</head>
+<body>
+<div id="app" class="ola-root" data-dark="true"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+
+<script>
+"use strict";
+
+/* ============================ PERSISTENCE (guarded) ============================ */
+const Store = {
+  ok:(()=>{ try{ const k="__ola"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return true; }catch(e){ return false; } })(),
+  get(key, fallback){ if(!this.ok) return fallback; try{ const v=localStorage.getItem("ola_"+key); return v?JSON.parse(v):fallback; }catch(e){ return fallback; } },
+  set(key, val){ if(!this.ok) return; try{ localStorage.setItem("ola_"+key, JSON.stringify(val)); }catch(e){} },
+};
+
+/* ============================ DATA ============================ */
+const CATEGORIES = ["iPhones","Samsung","Android","Laptops","Smart Watches","Accessories"];
+const ADMIN_EMAIL = "zennybot957@gmail.com";
+
+const SEED_PRODUCTS = [
+  {id:1,name:"iPhone 16 Pro Max",cat:"iPhones",brand:"Apple",emoji:"📱",price:1850000,sale:1690000,stock:12,rating:4.9,reviews:214,tag:"Best Seller",specs:{Display:'6.9" OLED 120Hz',Chip:"A18 Pro",Storage:"256GB",Camera:"48MP Triple"},desc:"The most advanced iPhone, with the titanium design, A18 Pro chip and pro camera system built for Abuja's creators."},
+  {id:2,name:"iPhone 15",cat:"iPhones",brand:"Apple",emoji:"📱",price:1150000,sale:null,stock:8,rating:4.8,reviews:142,tag:null,specs:{Display:'6.1" OLED',Chip:"A16",Storage:"128GB",Camera:"48MP Dual"},desc:"Dynamic Island, a powerful 48MP main camera and USB-C — everyday flagship value."},
+  {id:3,name:"Samsung Galaxy S24 Ultra",cat:"Samsung",brand:"Samsung",emoji:"📱",price:1620000,sale:1490000,stock:6,rating:4.8,reviews:188,tag:"Hot Deal",specs:{Display:'6.8" AMOLED',Chip:"Snapdragon 8 Gen 3",Storage:"256GB",Camera:"200MP Quad"},desc:"Galaxy AI, the built-in S Pen and a 200MP camera — the ultimate Android powerhouse."},
+  {id:4,name:"Samsung Galaxy A55",cat:"Samsung",brand:"Samsung",emoji:"📱",price:540000,sale:null,stock:21,rating:4.5,reviews:96,tag:null,specs:{Display:'6.6" Super AMOLED',Chip:"Exynos 1480",Storage:"128GB",Camera:"50MP"},desc:"Premium mid-range with a vivid display and reliable all-day battery."},
+  {id:5,name:"Tecno Phantom V Fold",cat:"Android",brand:"Tecno",emoji:"📱",price:980000,sale:920000,stock:4,rating:4.4,reviews:51,tag:null,specs:{Display:'7.85" Foldable',Chip:"Dimensity 9000+",Storage:"256GB",Camera:"50MP Triple"},desc:"A bold foldable engineered for Africa — big-screen multitasking in your pocket."},
+  {id:6,name:"Google Pixel 8 Pro",cat:"Android",brand:"Google",emoji:"📱",price:1280000,sale:null,stock:7,rating:4.7,reviews:73,tag:null,specs:{Display:'6.7" LTPO OLED',Chip:"Tensor G3",Storage:"128GB",Camera:"50MP Triple"},desc:"The smartest camera phone, supercharged by Google AI and 7 years of updates."},
+  {id:7,name:'MacBook Pro 14" M3',cat:"Laptops",brand:"Apple",emoji:"💻",price:2750000,sale:2590000,stock:5,rating:4.9,reviews:64,tag:"Top Deal",specs:{Display:'14.2" Liquid Retina XDR',Chip:"Apple M3",RAM:"16GB",Storage:"512GB SSD"},desc:"Game-changing M3 performance and all-day battery for pro workflows."},
+  {id:8,name:"Dell XPS 15",cat:"Laptops",brand:"Dell",emoji:"💻",price:1980000,sale:null,stock:9,rating:4.6,reviews:41,tag:null,specs:{Display:'15.6" OLED 3.5K',Chip:"Intel Core i7",RAM:"16GB",Storage:"1TB SSD"},desc:"A stunning OLED display and serious power in a premium machined chassis."},
+  {id:9,name:"Apple Watch Series 9",cat:"Smart Watches",brand:"Apple",emoji:"⌚",price:620000,sale:560000,stock:14,rating:4.8,reviews:110,tag:null,specs:{Display:"45mm Retina",Chip:"S9 SiP",Battery:"18 hrs",Health:"ECG + SpO2"},desc:"Brighter display, faster chip and powerful health features on your wrist."},
+  {id:10,name:"Galaxy Watch 6",cat:"Smart Watches",brand:"Samsung",emoji:"⌚",price:410000,sale:null,stock:18,rating:4.5,reviews:58,tag:null,specs:{Display:"44mm AMOLED",Chip:"Exynos W930",Battery:"40 hrs",Health:"BIA + Sleep"},desc:"Advanced sleep coaching and body composition in a sleek rotating bezel design."},
+  {id:11,name:"AirPods Pro 2",cat:"Accessories",brand:"Apple",emoji:"🎧",price:320000,sale:289000,stock:32,rating:4.8,reviews:201,tag:"Best Seller",specs:{ANC:"2x stronger",Chip:"H2",Battery:"6 hrs (30 case)",Case:"USB-C"},desc:"Adaptive Audio, richer noise cancellation and all-day comfort."},
+  {id:12,name:"Anker 140W Power Bank",cat:"Accessories",brand:"Anker",emoji:"🔋",price:145000,sale:null,stock:40,rating:4.7,reviews:87,tag:null,specs:{Capacity:"25,600mAh",Output:"140W",Ports:"USB-C x2 + A",Display:"Smart screen"},desc:"Charge a laptop, phone and earbuds at once — power for the whole day."},
+];
+const REVIEWS = [
+  {name:"Amaka O.",city:"Wuse, Abuja",rating:5,text:"Ordered the S24 Ultra at 11am, delivered to my office by 4pm. Sealed and original. Ola Of Abj is now my plug."},
+  {name:"Ibrahim K.",city:"Garki, Abuja",rating:5,text:"Genuinely the smoothest tech purchase I've made online in Nigeria. Clean website, real prices, no stories."},
+  {name:"Chidi N.",city:"Maitama, Abuja",rating:4,text:"Got my MacBook Pro with warranty and a proper receipt. Support replied on WhatsApp in minutes."},
+];
+const MONTHLY = [
+  {m:"Jan",revenue:4.2,orders:38},{m:"Feb",revenue:5.1,orders:44},{m:"Mar",revenue:6.8,orders:59},
+  {m:"Apr",revenue:5.9,orders:51},{m:"May",revenue:8.4,orders:72},{m:"Jun",revenue:9.7,orders:88},
+  {m:"Jul",revenue:7.6,orders:66},{m:"Aug",revenue:11.2,orders:97},{m:"Sep",revenue:10.1,orders:84},
+  {m:"Oct",revenue:12.9,orders:109},{m:"Nov",revenue:15.3,orders:131},{m:"Dec",revenue:18.6,orders:156},
+];
+const TOP_SELLING = [{name:"iPhone 16 Pro",units:142},{name:"S24 Ultra",units:118},{name:"AirPods Pro 2",units:96},{name:"MacBook M3",units:61},{name:"Watch S9",units:54}];
+const SEED_PROMOS = [{code:"OLA10",percent:10,active:true},{code:"ABUJA5",percent:5,active:true}];
+const SEED_PACKAGES = [
+  {id:901,name:"Creator Combo",emoji:"🎁",brand:"Bundle",isPackage:true,items:[1,11],price:1899000,desc:"iPhone 16 Pro Max + AirPods Pro 2 — shoot, edit and listen."},
+  {id:902,name:"Pro Work Kit",emoji:"🎁",brand:"Bundle",isPackage:true,items:[7,12],price:2650000,desc:'MacBook Pro 14" M3 + Anker 140W Power Bank — power all day.'},
+];
+const SEED_ORDERS = [
+  {id:"OLA-20418",cust:"Amaka O.",email:"amaka@mail.com",total:1690000,status:"Delivered",date:"28 May 2026"},
+  {id:"OLA-20417",cust:"Ibrahim K.",email:"ibrahim@mail.com",total:289000,status:"Shipped",date:"27 May 2026"},
+  {id:"OLA-20416",cust:"Chidi N.",email:"chidi@mail.com",total:2590000,status:"Processing",date:"26 May 2026"},
+  {id:"OLA-20415",cust:"Funke A.",email:"funke@mail.com",total:560000,status:"Pending",date:"25 May 2026"},
+];
+const STAGES = ["Pending","Processing","Shipped","Delivered","Cancelled"];
+
+const naira = n => "₦" + Math.round(n).toLocaleString("en-NG");
+const priceOf = p => p.sale || p.price;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ============================ STATE ============================ */
+const state = {
+  dark: Store.get("dark", true),
+  view:"home", selected:null,
+  cart: Store.get("cart", []),
+  wishlist: Store.get("wishlist", []),
+  search:"", activeCat:"All", sort:"featured",
+  products: Store.get("products", SEED_PRODUCTS),
+  promoCodes: Store.get("promos", SEED_PROMOS),
+  packages: Store.get("packages", SEED_PACKAGES),
+  orders: Store.get("orders", SEED_ORDERS),
+  myOrders: Store.get("myOrders", []),
+  applied:0, appliedCode:"", promo:"",
+  adminUser:false, adminPage:"dashboard", adminPromoTab:"prices",
+  dashTab:"orders", pkgPicks:[], lastOrder:null,
+};
+let logoClicks = [];
+let charts = [];
+let pdQty = 1;
+
+const persist = () => {
+  Store.set("dark",state.dark); Store.set("cart",state.cart); Store.set("wishlist",state.wishlist);
+  Store.set("products",state.products); Store.set("promos",state.promoCodes);
+  Store.set("packages",state.packages); Store.set("orders",state.orders); Store.set("myOrders",state.myOrders);
+};
+
+/* ============================ HELPERS ============================ */
+const cartCount = () => state.cart.reduce((s,i)=>s+i.qty,0);
+const findProduct = id => state.products.find(p=>p.id===id) || state.packages.find(p=>p.id===id);
+
+function showToast(msg){
+  const root = document.getElementById("toast-root");
+  root.innerHTML = `<div class="toast"><i data-lucide="check" style="color:#22c55e"></i> ${esc(msg)}</div>`;
+  lucide.createIcons();
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>{ root.innerHTML=""; }, 1900);
+}
+function go(view){ state.view = view; window.scrollTo({top:0,behavior:"smooth"}); render(); }
+function openProduct(id){ const p=findProduct(id); if(!p) return; state.selected=p; pdQty=1; state.view="product"; window.scrollTo({top:0}); render(); }
+function addToCart(item, qty=1){
+  const ex = state.cart.find(i=>i.id===item.id);
+  if(ex) ex.qty += qty; else state.cart.push({id:item.id,name:item.name,brand:item.brand,emoji:item.emoji,price:item.price,sale:item.sale||null,qty});
+  showToast(`${item.name} added to cart`); persist(); render();
+}
+function updateQty(id,d){ const i=state.cart.find(x=>x.id===id); if(i) i.qty=Math.max(1,i.qty+d); persist(); render(); }
+function removeFromCart(id){ state.cart=state.cart.filter(i=>i.id!==id); persist(); render(); }
+function toggleWish(id){ state.wishlist = state.wishlist.includes(id)?state.wishlist.filter(x=>x!==id):[...state.wishlist,id]; persist(); render(); }
+function onLogoClick(){
+  const now=Date.now(); logoClicks=[...logoClicks,now].filter(t=>now-t<5000);
+  if(logoClicks.length>=5){ logoClicks=[]; openAdminModal(); } else { go("home"); }
+}
+
+/* ============================ SMALL UI PARTS ============================ */
+function stars(n,size=13){ let s=""; for(let i=0;i<5;i++){ const on=i<Math.round(n); s+=`<i data-lucide="star" style="width:${size}px;height:${size}px;color:${on?'var(--red)':'var(--text-dim)'};${on?'fill:var(--red)':''}"></i>`; } return s; }
+function productCard(p,i=0){
+  const wished=state.wishlist.includes(p.id);
+  const off=p.sale?Math.round((1-p.sale/p.price)*100):0;
+  return `<div class="pcard reveal" style="animation-delay:${i*0.04}s" data-act="open" data-id="${p.id}">
+    <div class="pcard-img">
+      ${p.tag?`<span class="badge">${esc(p.tag)}</span>`:(off>0?`<span class="badge">-${off}%</span>`:"")}
+      <span class="wish ${wished?'on':''}" data-act="wish" data-id="${p.id}"><i data-lucide="heart" style="${wished?'fill:var(--red)':''}"></i></span>
+      ${p.emoji}
+    </div>
+    <div style="padding:16px">
+      <div style="font-size:11.5px;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px">${esc(p.brand)}</div>
+      <div style="font-weight:700;font-size:15px;margin-bottom:8px;line-height:1.25">${esc(p.name)}</div>
+      <div style="display:flex;align-items:center;gap:5px;margin-bottom:12px"><i data-lucide="star" style="width:13px;height:13px;color:var(--red);fill:var(--red)"></i><span style="font-size:12.5px;font-weight:700">${p.rating}</span><span style="font-size:12px;color:var(--text-dim)">(${p.reviews})</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div><div style="font-family:var(--display);font-weight:800;font-size:16px;color:var(--blue)">${naira(priceOf(p))}</div>${p.sale?`<div style="font-size:12px;color:var(--text-dim);text-decoration:line-through">${naira(p.price)}</div>`:""}</div>
+        <button class="iconbtn" style="background:var(--blue);color:#fff;border:none;width:38px;height:38px" data-act="add" data-id="${p.id}"><i data-lucide="plus" style="width:18px;height:18px"></i></button>
+      </div>
+    </div>
+  </div>`;
+}
+function productGrid(items){ return `<div class="grid-products">${items.map((p,i)=>productCard(p,i)).join("")}</div>`; }
+function sectionTitle(title,sub,action){
+  return `<div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px;gap:12px;flex-wrap:wrap">
+    <div><h2 style="font-size:27px">${title}</h2>${sub?`<p style="color:var(--text-dim);margin-top:5px;font-size:14.5px">${sub}</p>`:""}</div>
+    ${action?`<button class="btn btn-ghost btn-sm" data-act="go" data-view="shop">${action} <i data-lucide="chevron-right" style="width:16px;height:16px"></i></button>`:""}
+  </div>`;
+}
+
+/* ============================ HEADER / FOOTER ============================ */
+function header(){
+  const nav=[["home","Home"],["shop","Shop"],["dashboard","My Account"]];
+  return `<header class="hdr"><div class="wrap" style="display:flex;align-items:center;gap:18px;height:74px">
+    <div style="display:flex;align-items:center;gap:11px;cursor:pointer" data-act="logo" title="Ola Of Abj — click logo 5x for admin">
+      <div class="logo-mark">O</div>
+      <div class="hide-mob"><div style="font-family:var(--display);font-weight:800;font-size:18px;line-height:1">Ola Of Abj</div><div style="font-size:11px;color:var(--text-dim);letter-spacing:.08em;text-transform:uppercase">Tech Marketplace</div></div>
+    </div>
+    <nav class="hide-mob" style="display:flex;gap:26px;margin-left:16px">${nav.map(([k,l])=>`<span class="navlink ${state.view===k?'active':''}" data-act="go" data-view="${k}">${l}</span>`).join("")}</nav>
+    <div class="hide-mob" style="flex:1;max-width:360px;margin-left:auto;position:relative">
+      <i data-lucide="search" style="position:absolute;left:14px;top:13px;color:var(--text-dim);width:17px;height:17px"></i>
+      <input id="search-input" class="input" style="padding-left:40px" placeholder="Search iPhone, MacBook, AirPods…" value="${esc(state.search)}" />
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;margin-left:auto">
+      <button class="iconbtn" data-act="theme" title="Toggle theme"><i data-lucide="${state.dark?'sun':'moon'}" style="width:19px;height:19px"></i></button>
+      <button class="iconbtn hide-mob" data-act="go" data-view="dashboard" title="Wishlist"><i data-lucide="heart" style="width:19px;height:19px"></i>${state.wishlist.length?`<span class="cart-count">${state.wishlist.length}</span>`:""}</button>
+      <button class="iconbtn" data-act="go" data-view="cart" title="Cart"><i data-lucide="shopping-cart" style="width:19px;height:19px"></i>${cartCount()?`<span class="cart-count">${cartCount()}</span>`:""}</button>
+    </div>
+  </div></header>`;
+}
+function footer(){
+  const cols=[["Shop",["iPhones","Laptops","Watches","Accessories"]],["Company",["About","Reviews","Contact","Blog"]],["Support",["Track order","Returns","Warranty","WhatsApp"]]];
+  return `<footer style="border-top:1px solid var(--border);margin-top:40px;background:var(--bg-2)">
+    <div class="wrap" style="padding:44px 22px 30px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px">
+      <div><div style="display:flex;align-items:center;gap:10px;margin-bottom:12px"><div class="logo-mark" style="width:36px;height:36px;font-size:17px">O</div><span style="font-family:var(--display);font-weight:800;font-size:17px">Ola Of Abj</span></div>
+        <p style="color:var(--text-dim);font-size:13.5px;line-height:1.6;max-width:240px">Abuja's trusted technology marketplace. Genuine devices, fast delivery, real support.</p></div>
+      ${cols.map(([h,links])=>`<div><div style="font-weight:700;margin-bottom:12px;font-size:14.5px">${h}</div>${links.map(l=>`<div data-act="go" data-view="shop" style="color:var(--text-dim);font-size:13.5px;margin-bottom:9px;cursor:pointer">${l}</div>`).join("")}</div>`).join("")}
+    </div>
+    <div class="wrap" style="padding:16px 22px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12.5px;color:var(--text-dim)"><span>© 2026 Ola Of Abj. All rights reserved.</span><span>Built in Abuja 🇳🇬 · Powered by Supabase</span></div>
+  </footer>`;
+}
+
+/* ============================ HOME ============================ */
+function home(){
+  const best=state.products.filter(p=>p.tag==="Best Seller").concat(state.products.slice(0,4)).slice(0,4);
+  const deals=state.products.filter(p=>p.sale).slice(0,4);
+  const features=[["shield","100% Genuine","Sealed, original devices with warranty"],["truck","Same-Day Abuja","Fast doorstep delivery across the FCT"],["refresh-cw","Easy Returns","7-day no-stress return policy"],["headphones","Real Support","WhatsApp humans, not bots"]];
+  const cats=[["iPhones","📱"],["Samsung","📲"],["Android","🤖"],["Laptops","💻"],["Smart Watches","⌚"],["Accessories","🎧"]];
+  const st=[["4.9★","Avg rating"],["3,200+","Happy buyers"],["Same-day","FCT delivery"]];
+  const bundles = state.packages.map((pk,idx)=>{
+    const items=pk.items.map(id=>state.products.find(p=>p.id===id)).filter(Boolean);
+    const reg=items.reduce((s,it)=>s+priceOf(it),0); const save=reg-pk.price;
+    return `<div class="card reveal" style="padding:22px;animation-delay:${idx*0.06}s">
+      ${save>0?`<span class="badge" style="position:static;display:inline-block;margin-bottom:12px">SAVE ${naira(save)}</span>`:""}
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">${items.map(it=>`<span style="font-size:34px">${it.emoji}</span>`).join("")}</div>
+      <div style="font-weight:800;font-family:var(--display);font-size:19px;margin-bottom:6px">${esc(pk.name)}</div>
+      <p style="color:var(--text-dim);font-size:13.5px;line-height:1.5;margin-bottom:16px">${esc(pk.desc)}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <div><div style="font-family:var(--display);font-weight:800;font-size:22px;color:var(--blue)">${naira(pk.price)}</div>${save>0?`<div style="font-size:12.5px;color:var(--text-dim);text-decoration:line-through">${naira(reg)}</div>`:""}</div>
+        <button class="btn btn-primary" data-act="addpkg" data-id="${pk.id}"><i data-lucide="shopping-cart" style="width:16px;height:16px"></i> Add bundle</button>
+      </div></div>`;
+  }).join("");
+
+  return `<div class="wrap" style="padding-top:26px;padding-bottom:60px">
+    <section class="hero reveal" style="margin-bottom:22px">
+      <div class="glow-orb" style="width:220px;height:220px;background:var(--blue);top:-40px;right:120px"></div>
+      <div style="position:relative;max-width:580px">
+        <span style="display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.03em"><span style="width:7px;height:7px;border-radius:9px;background:#22c55e"></span> ABUJA'S TRUSTED TECH PLUG</span>
+        <h1 style="font-size:clamp(38px,6vw,62px);margin-top:20px;margin-bottom:18px">Premium devices,<br><span style="color:#7eb0ff">real prices,</span> zero stories.</h1>
+        <p style="font-size:17px;color:rgba(255,255,255,.78);line-height:1.6;max-width:460px;margin-bottom:28px">iPhones, Samsung, laptops, watches and accessories — sourced original, delivered fast across Abuja and nationwide.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-primary" data-act="go" data-view="shop">Shop now <i data-lucide="arrow-right" style="width:17px;height:17px"></i></button>
+          <button class="btn btn-ghost" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)" data-act="cat" data-cat="iPhones">Browse iPhones</button>
+        </div>
+        <div style="display:flex;gap:28px;margin-top:34px">${st.map(([a,b])=>`<div><div style="font-family:var(--display);font-weight:800;font-size:22px">${a}</div><div style="font-size:12.5px;color:rgba(255,255,255,.6)">${b}</div></div>`).join("")}</div>
+      </div>
+      <div class="hide-mob" style="position:absolute;right:50px;top:50%;transform:translateY(-50%);font-size:200px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))">📱</div>
+    </section>
+    <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:46px">
+      ${features.map(([ic,t,d],i)=>`<div class="card reveal" style="padding:20px;display:flex;gap:14px;align-items:flex-start;animation-delay:${i*0.07}s"><div style="width:44px;height:44px;border-radius:13px;background:rgba(0,102,255,.12);display:flex;align-items:center;justify-content:center;color:var(--blue);flex-shrink:0"><i data-lucide="${ic}" style="width:21px;height:21px"></i></div><div><div style="font-weight:700;font-size:15px;margin-bottom:3px">${t}</div><div style="font-size:13px;color:var(--text-dim);line-height:1.45">${d}</div></div></div>`).join("")}
+    </section>
+    ${sectionTitle("Shop by category","Find exactly what you need")}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin-bottom:50px">${cats.map(([c,e])=>`<div class="pcard" style="padding:26px 16px;text-align:center" data-act="cat" data-cat="${c}"><div style="font-size:40px;margin-bottom:10px">${e}</div><div style="font-weight:700;font-size:14px">${c}</div></div>`).join("")}</div>
+    ${sectionTitle("Best sellers","What Abuja is buying right now","View all")}${productGrid(best)}
+    <div style="margin-top:50px">${sectionTitle("🔥 Top deals","Limited-time flash prices","View all")}${productGrid(deals)}</div>
+    ${state.packages.length?`<div style="margin-top:50px">${sectionTitle("🎁 Bundle & save","Curated packages priced below buying separately")}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">${bundles}</div></div>`:""}
+    <div style="margin-top:56px">${sectionTitle("Loved by customers","Real reviews from real buyers")}
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+        ${REVIEWS.map(r=>`<div class="card" style="padding:22px"><div style="display:flex;gap:3px;margin-bottom:12px">${stars(r.rating,15)}</div><p style="font-size:14.5px;line-height:1.6;margin-bottom:16px">"${r.text}"</p><div style="display:flex;align-items:center;gap:11px"><div style="width:40px;height:40px;border-radius:50px;background:linear-gradient(135deg,var(--blue),var(--red));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800">${r.name[0]}</div><div><div style="font-weight:700;font-size:14px">${r.name}</div><div style="font-size:12.5px;color:var(--text-dim)">${r.city}</div></div></div></div>`).join("")}
+      </div></div>
+    <div class="card reveal" style="margin-top:56px;padding:40px 32px;text-align:center;background:linear-gradient(135deg,rgba(0,102,255,.12),rgba(255,45,45,.08))">
+      <h2 style="font-size:28px;margin-bottom:10px">Get the best deals first</h2><p style="color:var(--text-dim);margin-bottom:22px">Join the newsletter for flash sales and new arrivals.</p>
+      <div style="display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap;justify-content:center"><input class="input" placeholder="your@email.com" style="flex:1;min-width:200px" /><button class="btn btn-primary" data-act="subscribe">Subscribe</button></div>
+    </div>
+  </div>`;
+}
+
+/* ============================ SHOP ============================ */
+function shop(){
+  let list=state.products.filter(p=>(state.activeCat==="All"||p.cat===state.activeCat)&&(state.search.trim()===""||(p.name+p.brand+p.cat).toLowerCase().includes(state.search.toLowerCase())));
+  if(state.sort==="low") list=[...list].sort((a,b)=>priceOf(a)-priceOf(b));
+  if(state.sort==="high") list=[...list].sort((a,b)=>priceOf(b)-priceOf(a));
+  if(state.sort==="rating") list=[...list].sort((a,b)=>b.rating-a.rating);
+  const cats=["All",...CATEGORIES]; const sorts=[["featured","Featured"],["low","Price: Low"],["high","Price: High"],["rating","Top rated"]];
+  return `<div class="wrap" style="padding-top:30px;padding-bottom:60px">
+    <h1 style="font-size:34px;margin-bottom:6px">Shop all products</h1>
+    <p style="color:var(--text-dim);margin-bottom:22px">${list.length} products${state.search?` for "${esc(state.search)}"`:""}</p>
+    <div class="scroll-x" style="display:flex;gap:9px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px">${cats.map(c=>`<button class="chip ${state.activeCat===c?'active':''}" data-act="cat" data-cat="${c}">${c}</button>`).join("")}</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap"><i data-lucide="filter" style="color:var(--text-dim);width:16px;height:16px"></i><span style="font-size:13.5px;color:var(--text-dim);margin-right:4px">Sort by</span>${sorts.map(([k,l])=>`<button class="chip ${state.sort===k?'active':''}" data-act="sort" data-sort="${k}">${l}</button>`).join("")}</div>
+    ${list.length===0?`<div class="card" style="padding:50px;text-align:center;color:var(--text-dim)">No products match your search.</div>`:productGrid(list)}
+  </div>`;
+}
+
+/* ============================ PRODUCT DETAIL ============================ */
+function productDetail(){
+  const p=state.selected; if(!p){go("shop");return"";}
+  const live=findProduct(p.id)||p;
+  const wished=state.wishlist.includes(live.id);
+  const related=state.products.filter(x=>x.cat===live.cat&&x.id!==live.id).slice(0,4);
+  return `<div class="wrap" style="padding-top:26px;padding-bottom:60px">
+    <div style="font-size:13.5px;color:var(--text-dim);margin-bottom:20px;display:flex;gap:6px;align-items:center"><span style="cursor:pointer" data-act="go" data-view="shop">Shop</span> <i data-lucide="chevron-right" style="width:14px;height:14px"></i> <span style="color:var(--text)">${esc(live.name)}</span></div>
+    <div class="two-col">
+      <div class="card" style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:150px;position:relative;background:radial-gradient(110% 90% at 30% 10%,rgba(0,102,255,.16),transparent 55%),var(--bg-2)">${live.tag?`<span class="badge" style="top:18px;left:18px">${esc(live.tag)}</span>`:""}${live.emoji}</div>
+      <div>
+        <div style="font-size:12.5px;color:var(--text-dim);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px">${esc(live.brand)} · ${esc(live.cat||"")}</div>
+        <h1 style="font-size:34px;margin-bottom:12px">${esc(live.name)}</h1>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px"><div style="display:flex;gap:2px">${stars(live.rating||5,16)}</div><span style="font-weight:700">${live.rating||""}</span>${live.reviews?`<span style="color:var(--text-dim);font-size:14px">· ${live.reviews} reviews</span>`:""}</div>
+        <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:18px"><span style="font-family:var(--display);font-weight:800;font-size:34px;color:var(--blue)">${naira(priceOf(live))}</span>${live.sale?`<span style="font-size:18px;color:var(--text-dim);text-decoration:line-through">${naira(live.price)}</span>`:""}</div>
+        <p style="color:var(--text-dim);line-height:1.65;margin-bottom:22px;font-size:15px">${esc(live.desc||"")}</p>
+        <div style="display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:${(live.stock||1)>0?'rgba(34,197,94,.12)':'rgba(255,45,45,.12)'};color:${(live.stock||1)>0?'#22c55e':'var(--red)'};font-weight:700;font-size:13px;margin-bottom:24px"><span style="width:8px;height:8px;border-radius:9px;background:currentColor"></span>${(live.stock||1)>0?`In stock${live.stock?` — ${live.stock} available`:""}`:"Out of stock"}</div>
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;border:1px solid var(--border);border-radius:12px;overflow:hidden">
+            <button class="iconbtn" style="border:none;border-radius:0" data-act="qd-minus"><i data-lucide="minus" style="width:17px;height:17px"></i></button>
+            <span id="pd-qty" style="width:46px;text-align:center;font-weight:700">${pdQty}</span>
+            <button class="iconbtn" style="border:none;border-radius:0" data-act="qd-plus"><i data-lucide="plus" style="width:17px;height:17px"></i></button>
+          </div>
+          <button class="btn btn-primary" style="flex:1;justify-content:center;min-width:160px" data-act="add-qty" data-id="${live.id}"><i data-lucide="shopping-cart" style="width:17px;height:17px"></i> Add to cart</button>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-red" style="flex:1;justify-content:center;min-width:160px" data-act="buy" data-id="${live.id}">Buy now</button>
+          <button class="btn btn-ghost" data-act="wish" data-id="${live.id}"><i data-lucide="heart" style="width:17px;height:17px;${wished?'fill:var(--red);color:var(--red)':''}"></i> ${wished?"Saved":"Wishlist"}</button>
+        </div>
+      </div>
+    </div>
+    ${live.specs?`<div class="two-col" style="margin-top:44px">
+      <div class="card" style="padding:26px"><h3 style="font-size:19px;margin-bottom:16px">Specifications</h3>${Object.entries(live.specs).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border);font-size:14.5px"><span style="color:var(--text-dim)">${esc(k)}</span><span style="font-weight:600">${esc(v)}</span></div>`).join("")}</div>
+      <div class="card" style="padding:26px"><h3 style="font-size:19px;margin-bottom:16px">Customer reviews</h3>${REVIEWS.slice(0,2).map(r=>`<div style="padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border)"><div style="display:flex;gap:2px;margin-bottom:7px">${stars(r.rating,13)}</div><p style="font-size:14px;line-height:1.55;margin-bottom:6px">"${r.text}"</p><div style="font-size:12.5px;color:var(--text-dim);font-weight:600">${r.name} · ${r.city}</div></div>`).join("")}</div>
+    </div>`:""}
+    ${related.length?`<div style="margin-top:48px">${sectionTitle("Related products","")}${productGrid(related)}</div>`:""}
+  </div>`;
+}
+
+/* ============================ CART ============================ */
+function cartTotals(){
+  const subtotal=state.cart.reduce((s,i)=>s+priceOf(i)*i.qty,0);
+  const delivery=subtotal>1000000||subtotal===0?0:5000;
+  const discount=Math.round(subtotal*state.applied);
+  return {subtotal,delivery,discount,total:subtotal-discount+delivery};
+}
+function cartView(){
+  if(state.cart.length===0){
+    return `<div class="wrap" style="padding-top:60px;padding-bottom:80px;text-align:center"><div style="font-size:70px;margin-bottom:14px">🛒</div><h1 style="font-size:30px;margin-bottom:10px">Your cart is empty</h1><p style="color:var(--text-dim);margin-bottom:24px">Browse our latest devices and add something you love.</p><button class="btn btn-primary" style="margin:0 auto" data-act="go" data-view="shop">Start shopping <i data-lucide="arrow-right" style="width:17px;height:17px"></i></button></div>`;
+  }
+  const {subtotal,delivery,discount,total}=cartTotals();
+  const row=(l,v,big,accent)=>`<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:${big?'18px':'14.5px'};font-weight:${big?800:500};color:${accent||'var(--text)'};font-family:${big?'var(--display)':'var(--body)'}"><span style="color:${big?'var(--text)':'var(--text-dim)'};font-weight:${big?700:500}">${l}</span><span>${v}</span></div>`;
+  return `<div class="wrap" style="padding-top:30px;padding-bottom:60px"><h1 style="font-size:34px;margin-bottom:24px">Your cart</h1>
+    <div class="cart-col">
+      <div style="display:flex;flex-direction:column;gap:13px">
+        ${state.cart.map(i=>`<div class="card" style="padding:16px;display:flex;gap:16px;align-items:center"><div style="width:78px;height:78px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:38px;flex-shrink:0">${i.emoji}</div><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15px">${esc(i.name)}</div><div style="font-size:12.5px;color:var(--text-dim);margin-bottom:8px">${esc(i.brand)}</div><div style="font-family:var(--display);font-weight:800;color:var(--blue)">${naira(priceOf(i))}</div></div><div style="display:flex;align-items:center;border:1px solid var(--border);border-radius:11px"><button class="iconbtn" style="border:none;width:34px;height:34px" data-act="qty" data-id="${i.id}" data-d="-1"><i data-lucide="minus" style="width:15px;height:15px"></i></button><span style="width:32px;text-align:center;font-weight:700;font-size:14px">${i.qty}</span><button class="iconbtn" style="border:none;width:34px;height:34px" data-act="qty" data-id="${i.id}" data-d="1"><i data-lucide="plus" style="width:15px;height:15px"></i></button></div><button class="iconbtn" style="color:var(--red)" data-act="remove" data-id="${i.id}"><i data-lucide="trash-2" style="width:17px;height:17px"></i></button></div>`).join("")}
+      </div>
+      <div class="card" style="padding:24px;height:fit-content;position:sticky;top:90px">
+        <h3 style="font-size:19px;margin-bottom:18px">Order summary</h3>
+        <div style="display:flex;gap:8px;margin-bottom:6px"><input id="promo-input" class="input" placeholder="Promo code (try OLA10)" value="${esc(state.promo)}" /><button class="btn btn-ghost" data-act="promo">Apply</button></div>
+        ${state.appliedCode?`<div style="font-size:12.5px;color:#22c55e;font-weight:700;margin-bottom:12px">✓ ${esc(state.appliedCode)} applied</div>`:`<div style="margin-bottom:12px"></div>`}
+        ${row("Subtotal",naira(subtotal))}
+        ${discount>0?row("Discount","– "+naira(discount),false,"#22c55e"):""}
+        ${row("Delivery",delivery===0?"Free":naira(delivery))}
+        <div style="height:1px;background:var(--border);margin:14px 0"></div>
+        ${row("Total",naira(total),true)}
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:18px" data-act="go" data-view="checkout">Proceed to checkout</button>
+        <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:10px" data-act="go" data-view="shop">Continue shopping</button>
+        <div style="display:flex;align-items:center;gap:7px;justify-content:center;margin-top:16px;font-size:12.5px;color:var(--text-dim)"><i data-lucide="lock" style="width:13px;height:13px"></i> Secure checkout · Supabase auth</div>
+      </div>
+    </div></div>`;
+}
+
+/* ============================ CHECKOUT ============================ */
+function checkoutView(){
+  if(state.cart.length===0){ state.view="cart"; return cartView(); }
+  const {subtotal,delivery,discount,total}=cartTotals();
+  return `<div class="wrap" style="padding-top:30px;padding-bottom:60px"><h1 style="font-size:34px;margin-bottom:24px">Checkout</h1>
+    <div class="cart-col">
+      <div class="card" style="padding:26px">
+        <h3 style="font-size:19px;margin-bottom:18px">Delivery details</h3>
+        <div class="form-grid">
+          <div><label class="lbl">Full name *</label><input id="co-name" class="input" style="margin-top:6px" placeholder="Pascal Udoka" value="${esc(state.co_name||"")}" /></div>
+          <div><label class="lbl">Phone *</label><input id="co-phone" class="input" style="margin-top:6px" placeholder="+234 800 000 0000" value="${esc(state.co_phone||"")}" /></div>
+        </div>
+        <div style="margin-top:14px"><label class="lbl">Email *</label><input id="co-email" class="input" style="margin-top:6px" placeholder="you@email.com" value="${esc(state.co_email||"")}" /></div>
+        <div style="margin-top:14px"><label class="lbl">Delivery address *</label><textarea id="co-address" class="input" style="margin-top:6px;min-height:84px;resize:vertical" placeholder="House no, street, area, Abuja">${esc(state.co_address||"")}</textarea></div>
+        <div style="margin-top:18px"><div style="font-weight:700;margin-bottom:10px;font-size:14.5px">Payment method</div>
+          <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:9px;cursor:pointer"><input type="radio" name="pay" value="pod" checked /> Pay on delivery (Abuja)</label>
+          <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;cursor:pointer"><input type="radio" name="pay" value="transfer" /> Bank transfer / card</label>
+        </div>
+        <div id="co-err" style="color:var(--red);font-size:13px;font-weight:600;margin-top:12px;display:none"></div>
+      </div>
+      <div class="card" style="padding:24px;height:fit-content;position:sticky;top:90px">
+        <h3 style="font-size:19px;margin-bottom:16px">Your order</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px">
+          ${state.cart.map(i=>`<div style="display:flex;align-items:center;gap:10px;font-size:13.5px"><span style="font-size:22px">${i.emoji}</span><span style="flex:1">${esc(i.name)} <span style="color:var(--text-dim)">×${i.qty}</span></span><span style="font-weight:700">${naira(priceOf(i)*i.qty)}</span></div>`).join("")}
+        </div>
+        <div style="height:1px;background:var(--border);margin:8px 0 12px"></div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:var(--text-dim)"><span>Subtotal</span><span>${naira(subtotal)}</span></div>
+        ${discount>0?`<div style="display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:#22c55e"><span>Discount</span><span>– ${naira(discount)}</span></div>`:""}
+        <div style="display:flex;justify-content:space-between;font-size:14px;padding:3px 0;color:var(--text-dim)"><span>Delivery</span><span>${delivery===0?"Free":naira(delivery)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-family:var(--display);font-weight:800;font-size:18px;margin-top:10px"><span>Total</span><span>${naira(total)}</span></div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:18px" data-act="placeorder">Place order · ${naira(total)}</button>
+        <button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:10px" data-act="go" data-view="cart">Back to cart</button>
+      </div>
+    </div></div>`;
+}
+
+/* ============================ ORDER CONFIRMATION ============================ */
+function confirmationView(){
+  const o=state.lastOrder; if(!o){go("home");return"";}
+  return `<div class="wrap" style="padding-top:40px;padding-bottom:70px;max-width:680px">
+    <div style="text-align:center;margin-bottom:26px"><div style="width:72px;height:72px;border-radius:50%;background:rgba(34,197,94,.15);display:inline-flex;align-items:center;justify-content:center;color:#22c55e;margin-bottom:14px"><i data-lucide="check" style="width:36px;height:36px"></i></div>
+      <h1 style="font-size:32px;margin-bottom:8px">Order confirmed!</h1>
+      <p style="color:var(--text-dim)">Thank you, ${esc(o.cust)}. We've emailed your receipt to ${esc(o.email)}.</p></div>
+    <div class="card receipt" id="receipt" style="padding:30px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:18px">
+        <div style="display:flex;align-items:center;gap:10px"><div class="logo-mark" style="width:38px;height:38px;font-size:18px">O</div><div><div style="font-family:var(--display);font-weight:800;font-size:18px">Ola Of Abj</div><div style="font-size:12px;color:var(--text-dim)">Abuja, FCT · wa.me/2348000000000</div></div></div>
+        <div style="text-align:right"><div style="font-weight:800;font-family:var(--display)">${o.id}</div><div style="font-size:12.5px;color:var(--text-dim)">${o.date}</div></div>
+      </div>
+      <div style="font-size:13.5px;color:var(--text-dim);margin-bottom:16px">Deliver to: <span style="color:var(--text);font-weight:600">${esc(o.cust)}, ${esc(o.phone)}</span><br>${esc(o.address)}</div>
+      <table class="tbl"><thead><tr><th>Item</th><th>Qty</th><th style="text-align:right">Amount</th></tr></thead><tbody>
+        ${o.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td style="text-align:right;font-weight:600">${naira(priceOf(i)*i.qty)}</td></tr>`).join("")}
+      </tbody></table>
+      <div style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;padding:3px 0;font-size:14px;color:var(--text-dim)"><span>Subtotal</span><span>${naira(o.subtotal)}</span></div>
+        ${o.discount>0?`<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:14px;color:#22c55e"><span>Discount</span><span>– ${naira(o.discount)}</span></div>`:""}
+        <div style="display:flex;justify-content:space-between;padding:3px 0;font-size:14px;color:var(--text-dim)"><span>Delivery</span><span>${o.delivery===0?"Free":naira(o.delivery)}</span></div>
+        <div style="display:flex;justify-content:space-between;font-family:var(--display);font-weight:800;font-size:19px;margin-top:8px;border-top:1px solid var(--border);padding-top:10px"><span>Total paid</span><span style="color:var(--blue)">${naira(o.total)}</span></div>
+      </div>
+    </div>
+    <div class="no-print" style="display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;justify-content:center">
+      <button class="btn btn-primary" data-act="print"><i data-lucide="printer" style="width:17px;height:17px"></i> Print receipt</button>
+      <button class="btn btn-ghost" data-act="go" data-view="dashboard">View my orders</button>
+      <button class="btn btn-ghost" data-act="go" data-view="shop">Keep shopping</button>
+    </div>
+  </div>`;
+}
+
+/* ============================ USER DASHBOARD ============================ */
+function userDashboard(){
+  const wished=state.products.filter(p=>state.wishlist.includes(p.id));
+  const orders=[...state.myOrders, {id:"OLA-20301",date:"02 May 2026",total:560000,status:"Delivered"}];
+  const sc=s=>({Delivered:"#22c55e",Shipped:"var(--blue)",Processing:"#f59e0b",Pending:"#94a3b8",Cancelled:"var(--red)"}[s]);
+  const tabs=[["orders","My Orders"],["wishlist",`Wishlist (${wished.length})`],["addresses","Addresses"],["settings","Settings"]];
+  let body="";
+  if(state.dashTab==="orders"){
+    body = orders.length? `<div class="card" style="padding:0;overflow:hidden"><table class="tbl"><thead><tr><th>Order</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>${orders.map(o=>`<tr><td style="font-weight:700">${o.id}</td><td style="color:var(--text-dim)">${o.date}</td><td style="font-weight:700">${naira(o.total)}</td><td><span class="status-pill" style="background:${sc(o.status)}22;color:${sc(o.status)}">${o.status}</span></td></tr>`).join("")}</tbody></table></div>` : `<div class="card" style="padding:44px;text-align:center;color:var(--text-dim)">No orders yet.</div>`;
+  } else if(state.dashTab==="wishlist"){
+    body = wished.length===0?`<div class="card" style="padding:44px;text-align:center;color:var(--text-dim)">No saved items yet. Tap the ♥ on any product.</div>`:productGrid(wished);
+  } else if(state.dashTab==="addresses"){
+    body=`<div class="card" style="padding:26px"><div style="font-weight:700;margin-bottom:6px">Default delivery address</div><p style="color:var(--text-dim);line-height:1.6">Pascal Udoka<br>12 Aminu Kano Crescent, Wuse 2<br>Abuja, FCT · +234 800 000 0000</p><button class="btn btn-ghost" style="margin-top:16px">Edit address</button></div>`;
+  } else {
+    body=`<div class="card" style="padding:26px;max-width:440px"><label class="lbl">Full name</label><input class="input" value="Pascal Udoka" style="margin:6px 0 16px" /><label class="lbl">Email</label><input class="input" value="pascal@example.com" style="margin:6px 0 16px" /><button class="btn btn-primary" data-act="savesettings">Save changes</button></div>`;
+  }
+  return `<div class="wrap" style="padding-top:30px;padding-bottom:60px">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:28px"><div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--blue),var(--red));display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--display);font-weight:800;font-size:26px">P</div><div><h1 style="font-size:28px">Welcome back, Pascal</h1><p style="color:var(--text-dim);font-size:14.5px">pascal@example.com · Member since 2025</p></div></div>
+    <div style="display:flex;gap:9px;margin-bottom:24px;flex-wrap:wrap">${tabs.map(([k,l])=>`<button class="chip ${state.dashTab===k?'active':''}" data-act="dashtab" data-tab="${k}">${l}</button>`).join("")}</div>
+    ${body}</div>`;
+}
+
+/* ============================ ADMIN ============================ */
+function admin(){
+  const nav=[["dashboard","Dashboard","layout-dashboard"],["products","Products","package"],["promos","Promos & Packages","tag"],["orders","Orders","boxes"],["analytics","Analytics","trending-up"],["customers","Customers","users"]];
+  let body="";
+  if(state.adminPage==="dashboard") body=adminDashboard();
+  else if(state.adminPage==="products") body=adminProducts();
+  else if(state.adminPage==="promos") body=adminPromos();
+  else if(state.adminPage==="orders") body=adminOrders();
+  else if(state.adminPage==="analytics") body=adminAnalytics();
+  else if(state.adminPage==="customers") body=adminCustomers();
+  return `<div style="display:flex;min-height:calc(100vh - 74px)">
+    <aside class="admin-side hide-mob">
+      <div style="font-size:11.5px;font-weight:700;color:var(--text-dim);letter-spacing:.08em;text-transform:uppercase;padding:6px 12px 14px">Admin Panel</div>
+      ${nav.map(([k,l,ic])=>`<button class="admin-navbtn ${state.adminPage===k?'active':''}" data-act="adminpage" data-page="${k}"><i data-lucide="${ic}" style="width:18px;height:18px"></i> ${l}</button>`).join("")}
+      <button class="admin-navbtn" style="margin-top:18px;color:var(--red)" data-act="adminlogout"><i data-lucide="log-out" style="width:18px;height:18px"></i> Sign out</button>
+    </aside>
+    <div style="flex:1;padding:28px 26px;min-width:0">
+      <div class="scroll-x toggle-mob" style="gap:8px;overflow-x:auto;margin-bottom:22px">${nav.map(([k,l])=>`<button class="chip ${state.adminPage===k?'active':''}" data-act="adminpage" data-page="${k}">${l}</button>`).join("")}<button class="chip" style="color:var(--red)" data-act="adminlogout">Sign out</button></div>
+      ${body}
+    </div>
+  </div>`;
+}
+function statCard(ic,label,value,delta,color){
+  return `<div class="stat"><div class="ic" style="background:${color}1f;color:${color}"><i data-lucide="${ic}" style="width:21px;height:21px"></i></div><div style="font-size:13px;color:var(--text-dim);font-weight:600">${label}</div><div style="font-family:var(--display);font-weight:800;font-size:26px;margin:3px 0 4px">${value}</div><div style="font-size:12.5px;color:#22c55e;font-weight:700">${delta}</div></div>`;
+}
+function adminDashboard(){
+  const low=state.products.filter(p=>p.stock<6).length;
+  const activePromos=state.promoCodes.filter(c=>c.active).length;
+  return `<h1 style="font-size:28px;margin-bottom:4px">Dashboard</h1><p style="color:var(--text-dim);margin-bottom:24px">Overview of Ola Of Abj performance</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:26px">
+      ${statCard("dollar-sign","Total Revenue","₦115.8M","▲ 21.4% MoM","#0066FF")}
+      ${statCard("boxes","Total Orders","1,005","▲ 12.8% MoM","#FF2D2D")}
+      ${statCard("tag","Active Promos",String(activePromos),"live now","#8b5cf6")}
+      ${statCard("package","Total Products",String(state.products.length),low+" low stock","#f59e0b")}
+      ${statCard("users","Customers","3,214","▲ 187 new","#22c55e")}
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px" class="two-col">
+      <div class="card" style="padding:22px"><h3 style="font-size:17px;margin-bottom:18px">Monthly Revenue (₦M)</h3><div style="height:260px"><canvas id="chart-revenue"></canvas></div></div>
+      <div class="card" style="padding:22px"><h3 style="font-size:17px;margin-bottom:18px">Top Selling (units)</h3><div style="height:260px"><canvas id="chart-top"></canvas></div></div>
+    </div>`;
+}
+function adminProducts(){
+  return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:12px"><div><h1 style="font-size:28px">Products</h1><p style="color:var(--text-dim)">${state.products.length} products</p></div><button class="btn btn-primary" data-act="prod-add"><i data-lucide="plus" style="width:17px;height:17px"></i> Add product</button></div>
+    <div class="card" style="padding:0;overflow-x:auto"><table class="tbl" style="min-width:640px"><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead><tbody>
+      ${state.products.map(p=>`<tr><td><div style="display:flex;align-items:center;gap:11px"><span style="font-size:26px">${p.emoji}</span><span style="font-weight:700">${esc(p.name)}</span></div></td><td style="color:var(--text-dim)">${esc(p.cat)}</td><td style="font-weight:700">${naira(p.sale||p.price)}${p.sale?`<span style="font-size:11.5px;color:var(--red);font-weight:800;margin-left:7px">PROMO</span>`:""}</td><td><span class="status-pill" style="background:${p.stock<6?'rgba(245,158,11,.16)':'rgba(34,197,94,.16)'};color:${p.stock<6?'#f59e0b':'#22c55e'}">${p.stock} units</span></td><td><div style="display:flex;gap:6px"><button class="iconbtn" style="width:34px;height:34px" data-act="prod-edit" data-id="${p.id}" title="Edit"><i data-lucide="pencil" style="width:15px;height:15px"></i></button><button class="iconbtn" style="width:34px;height:34px;color:var(--red)" data-act="prod-del" data-id="${p.id}" title="Delete"><i data-lucide="trash-2" style="width:15px;height:15px"></i></button></div></td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+function adminPromos(){
+  const tabs=[["prices","Promo Prices"],["codes","Promo Codes"],["packages","Packages"]];
+  let body="";
+  if(state.adminPromoTab==="prices") body=promoPrices();
+  else if(state.adminPromoTab==="codes") body=promoCodesUI();
+  else body=packageBuilder();
+  return `<h1 style="font-size:28px;margin-bottom:4px">Promos & Packages</h1><p style="color:var(--text-dim);margin-bottom:20px">Set sale prices, run discount codes, and build product bundles</p>
+    <div style="display:flex;gap:9px;margin-bottom:22px;flex-wrap:wrap">${tabs.map(([k,l])=>`<button class="chip ${state.adminPromoTab===k?'active':''}" data-act="promotab" data-tab="${k}">${l}</button>`).join("")}</div>${body}`;
+}
+function promoPrices(){
+  return `<div class="card" style="padding:0;overflow-x:auto"><table class="tbl" style="min-width:660px"><thead><tr><th>Product</th><th>Regular</th><th>Promo price</th><th>Discount</th><th>Set</th></tr></thead><tbody>
+    ${state.products.map(p=>{ const off=p.sale?Math.round((1-p.sale/p.price)*100):0; return `<tr><td><div style="display:flex;align-items:center;gap:10px"><span style="font-size:22px">${p.emoji}</span><span style="font-weight:700">${esc(p.name)}</span></div></td><td style="color:var(--text-dim)">${naira(p.price)}</td><td><input class="input" id="pp-${p.id}" style="width:140px;padding:8px 11px" type="number" placeholder="${p.sale||'—'}" value="${p.sale||''}" /></td><td>${p.sale?`<span class="status-pill" style="background:rgba(255,45,45,.14);color:var(--red)">-${off}%</span>`:`<span style="color:var(--text-dim)">—</span>`}</td><td><div style="display:flex;gap:6px"><button class="btn btn-primary btn-sm" data-act="setpromo" data-id="${p.id}">Apply</button>${p.sale?`<button class="btn btn-ghost btn-sm" data-act="clearpromo" data-id="${p.id}">Clear</button>`:""}</div></td></tr>`; }).join("")}
+  </tbody></table></div>`;
+}
+function promoCodesUI(){
+  return `<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px" class="two-col">
+    <div class="card" style="padding:22px;height:fit-content"><h3 style="font-size:17px;margin-bottom:14px">Create a code</h3>
+      <label class="lbl">Code</label><input id="pc-code" class="input" style="margin:6px 0 14px;text-transform:uppercase" placeholder="e.g. SALLAH15" />
+      <label class="lbl">Discount %</label><input id="pc-pct" class="input" type="number" style="margin:6px 0 16px" placeholder="e.g. 15" />
+      <button class="btn btn-primary" style="width:100%;justify-content:center" data-act="addcode"><i data-lucide="percent" style="width:16px;height:16px"></i> Create code</button></div>
+    <div class="card" style="padding:0;overflow:hidden;height:fit-content"><table class="tbl"><thead><tr><th>Code</th><th>Discount</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+      ${state.promoCodes.length===0?`<tr><td colspan="4" style="text-align:center;color:var(--text-dim);padding:30px">No promo codes yet.</td></tr>`:""}
+      ${state.promoCodes.map(c=>`<tr><td style="font-weight:800;font-family:var(--display);letter-spacing:.02em">${esc(c.code)}</td><td style="font-weight:700">${c.percent}% off</td><td><span class="status-pill" style="background:${c.active?'rgba(34,197,94,.16)':'rgba(148,163,184,.18)'};color:${c.active?'#22c55e':'#94a3b8'}">${c.active?"Active":"Paused"}</span></td><td><div style="display:flex;gap:6px"><button class="btn btn-ghost btn-sm" data-act="togglecode" data-code="${esc(c.code)}">${c.active?"Pause":"Activate"}</button><button class="iconbtn" style="width:34px;height:34px;color:var(--red)" data-act="delcode" data-code="${esc(c.code)}"><i data-lucide="trash-2" style="width:15px;height:15px"></i></button></div></td></tr>`).join("")}
+    </tbody></table></div></div>`;
+}
+function packageBuilder(){
+  const pickedItems=state.pkgPicks.map(id=>state.products.find(p=>p.id===id)).filter(Boolean);
+  const regular=pickedItems.reduce((s,it)=>s+(it.sale||it.price),0);
+  return `<div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px" class="two-col">
+    <div class="card" style="padding:22px;height:fit-content"><h3 style="font-size:17px;margin-bottom:14px">Build a package</h3>
+      <label class="lbl">Package name</label><input id="pkg-name" class="input" style="margin:6px 0 14px" placeholder="e.g. Student Starter Pack" value="${esc(state.pkg_name||"")}" />
+      <label class="lbl" style="margin-bottom:8px">Include products (${state.pkgPicks.length} selected)</label>
+      <div style="max-height:240px;overflow-y:auto;border:1px solid var(--border);border-radius:12px;padding:8px;margin-bottom:14px">
+        ${state.products.map(p=>{const on=state.pkgPicks.includes(p.id); return `<div data-act="pkgpick" data-id="${p.id}" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;background:${on?'rgba(0,102,255,.1)':'transparent'}"><div style="width:18px;height:18px;border-radius:6px;border:2px solid;border-color:${on?'var(--blue)':'var(--border)'};background:${on?'var(--blue)':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0">${on?'<i data-lucide="check" style="width:12px;height:12px;color:#fff"></i>':''}</div><span style="font-size:20px">${p.emoji}</span><span style="font-size:13.5px;font-weight:600;flex:1">${esc(p.name)}</span><span style="font-size:12.5px;color:var(--text-dim)">${naira(p.sale||p.price)}</span></div>`;}).join("")}
+      </div>
+      ${state.pkgPicks.length?`<div style="font-size:13px;color:var(--text-dim);margin-bottom:12px">Buying separately: <b style="color:var(--text)">${naira(regular)}</b></div>`:""}
+      <label class="lbl">Package price (₦)</label><input id="pkg-price" class="input" type="number" style="margin:6px 0 16px" placeholder="e.g. 1899000" value="${esc(state.pkg_price||"")}" />
+      <button class="btn btn-primary" style="width:100%;justify-content:center" data-act="createpkg"><i data-lucide="layers" style="width:16px;height:16px"></i> Create package</button></div>
+    <div><h3 style="font-size:17px;margin-bottom:14px">Live packages (${state.packages.length})</h3><div style="display:flex;flex-direction:column;gap:12px">
+      ${state.packages.length===0?`<div class="card" style="padding:28px;text-align:center;color:var(--text-dim)">No packages yet — build one on the left.</div>`:""}
+      ${state.packages.map(pk=>{const items=pk.items.map(id=>state.products.find(p=>p.id===id)).filter(Boolean);const reg=items.reduce((s,it)=>s+(it.sale||it.price),0);const save=reg-pk.price;return `<div class="card" style="padding:18px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">${items.map(it=>`<span style="font-size:22px">${it.emoji}</span>`).join("")}<span style="font-weight:800;font-family:var(--display);font-size:16px">${esc(pk.name)}</span></div><div style="font-size:13px;color:var(--text-dim)">${esc(pk.desc)}</div><div style="display:flex;align-items:baseline;gap:9px;margin-top:8px"><span style="font-family:var(--display);font-weight:800;color:var(--blue);font-size:17px">${naira(pk.price)}</span>${save>0?`<span style="font-size:12.5px;color:var(--text-dim);text-decoration:line-through">${naira(reg)}</span><span style="font-size:12px;font-weight:800;color:#22c55e">save ${naira(save)}</span>`:""}</div></div><button class="iconbtn" style="width:34px;height:34px;color:var(--red)" data-act="delpkg" data-id="${pk.id}"><i data-lucide="trash-2" style="width:15px;height:15px"></i></button></div></div>`;}).join("")}
+    </div></div></div>`;
+}
+function adminOrders(){
+  const sc=s=>({Delivered:"#22c55e",Shipped:"#0066FF",Processing:"#f59e0b",Pending:"#94a3b8",Cancelled:"#FF2D2D"}[s]);
+  return `<h1 style="font-size:28px;margin-bottom:4px">Orders</h1><p style="color:var(--text-dim);margin-bottom:22px">Tap a status to advance it · ${state.orders.length} orders</p>
+    <div class="card" style="padding:0;overflow-x:auto"><table class="tbl" style="min-width:620px"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>
+      ${state.orders.map(o=>`<tr><td style="font-weight:700">${o.id}</td><td style="color:var(--text-dim)">${esc(o.cust)}</td><td style="font-weight:700">${naira(o.total)}</td><td><button class="status-pill" style="background:${sc(o.status)}22;color:${sc(o.status)};cursor:pointer" data-act="cycle" data-id="${o.id}">${o.status} ↻</button></td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+function adminAnalytics(){
+  return `<h1 style="font-size:28px;margin-bottom:4px">Sales Analytics</h1><p style="color:var(--text-dim);margin-bottom:22px">Revenue & order trends across the year</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px">${statCard("dollar-sign","This month","₦18.6M","▲ 21.4%","#0066FF")}${statCard("boxes","Orders (Dec)","156","▲ 19.1%","#FF2D2D")}${statCard("trending-up","Best month","December","₦18.6M peak","#8b5cf6")}</div>
+    <div class="card" style="padding:22px;margin-bottom:18px"><h3 style="font-size:17px;margin-bottom:18px">Orders per Month</h3><div style="height:280px"><canvas id="chart-orders"></canvas></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-ghost" data-act="report">Export PDF</button><button class="btn btn-ghost" data-act="report">Export Excel</button><button class="btn btn-ghost" data-act="print">Print report</button></div>`;
+}
+function adminCustomers(){
+  const customers=[{name:"Amaka Obi",email:"amaka@mail.com",orders:8,spent:4200000,status:"Active"},{name:"Ibrahim Kassim",email:"ibrahim@mail.com",orders:5,spent:1890000,status:"Active"},{name:"Chidi Nwosu",email:"chidi@mail.com",orders:3,spent:3100000,status:"Active"},{name:"Funke Adeyemi",email:"funke@mail.com",orders:2,spent:740000,status:"Dormant"}];
+  return `<h1 style="font-size:28px;margin-bottom:4px">Customers</h1><p style="color:var(--text-dim);margin-bottom:22px">${customers.length} registered customers</p>
+    <div class="card" style="padding:0;overflow-x:auto"><table class="tbl" style="min-width:560px"><thead><tr><th>Customer</th><th>Orders</th><th>Total spent</th><th>Status</th></tr></thead><tbody>
+      ${customers.map(c=>`<tr><td><div style="display:flex;align-items:center;gap:11px"><div style="width:36px;height:36px;border-radius:50px;background:linear-gradient(135deg,var(--blue),var(--red));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px">${c.name[0]}</div><div><div style="font-weight:700">${c.name}</div><div style="font-size:12.5px;color:var(--text-dim)">${c.email}</div></div></div></td><td style="font-weight:700">${c.orders}</td><td style="font-weight:700">${naira(c.spent)}</td><td><span class="status-pill" style="background:${c.status==='Active'?'rgba(34,197,94,.16)':'rgba(148,163,184,.18)'};color:${c.status==='Active'?'#22c55e':'#94a3b8'}">${c.status}</span></td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+
+/* ============================ MODALS ============================ */
+function openAdminModal(){ state._modal="admin"; renderModal(); }
+function renderModal(){
+  const root=document.getElementById("modal-root");
+  if(!state._modal){ root.innerHTML=""; return; }
+  if(state._modal==="admin"){
+    root.innerHTML=`<div class="overlay" data-act="modal-close"><div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="display:flex;align-items:center;gap:10px"><div style="width:40px;height:40px;border-radius:12px;background:rgba(0,102,255,.14);display:flex;align-items:center;justify-content:center;color:var(--blue)"><i data-lucide="lock" style="width:19px;height:19px"></i></div><h3 style="font-size:20px">Admin Access</h3></div><button class="iconbtn" style="width:34px;height:34px" data-act="modal-x"><i data-lucide="x" style="width:18px;height:18px"></i></button></div>
+      <p style="color:var(--text-dim);font-size:13.5px;margin-bottom:20px">Restricted area. Authorized staff only.</p>
+      <label class="lbl">Admin email</label><input id="adm-email" class="input" style="margin:6px 0 14px" placeholder="admin@email.com" />
+      <label class="lbl">Password</label><input id="adm-pass" type="password" class="input" style="margin:6px 0 14px" placeholder="••••••••" />
+      <div id="adm-err" style="color:var(--red);font-size:13px;font-weight:600;margin-bottom:12px;display:none">Invalid admin credentials.</div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center" data-act="adm-submit">Sign in</button>
+      <p style="font-size:11.5px;color:var(--text-dim);margin-top:14px;text-align:center">Demo: use <b>${ADMIN_EMAIL}</b> + any 4+ char password</p>
+    </div></div>`;
+  } else if(state._modal==="prod"){
+    const ed=state._editId? state.products.find(p=>p.id===state._editId):null;
+    const v=(k,d="")=>ed?(ed[k]??d):d;
+    root.innerHTML=`<div class="overlay" data-act="modal-close"><div class="modal" style="max-width:520px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><h3 style="font-size:20px">${ed?"Edit product":"Add product"}</h3><button class="iconbtn" style="width:34px;height:34px" data-act="modal-x"><i data-lucide="x" style="width:18px;height:18px"></i></button></div>
+      <div class="form-grid">
+        <div><label class="lbl">Name *</label><input id="f-name" class="input" style="margin-top:6px" value="${esc(v("name"))}" /></div>
+        <div><label class="lbl">Brand</label><input id="f-brand" class="input" style="margin-top:6px" value="${esc(v("brand"))}" /></div>
+        <div><label class="lbl">Category</label><select id="f-cat" class="input" style="margin-top:6px">${CATEGORIES.map(c=>`<option ${v("cat")===c?"selected":""}>${c}</option>`).join("")}</select></div>
+        <div><label class="lbl">Emoji</label><input id="f-emoji" class="input" style="margin-top:6px" value="${esc(v("emoji","📦"))}" /></div>
+        <div><label class="lbl">Price (₦) *</label><input id="f-price" type="number" class="input" style="margin-top:6px" value="${v("price","")}" /></div>
+        <div><label class="lbl">Sale price (₦)</label><input id="f-sale" type="number" class="input" style="margin-top:6px" value="${ed&&ed.sale?ed.sale:""}" /></div>
+        <div><label class="lbl">Stock</label><input id="f-stock" type="number" class="input" style="margin-top:6px" value="${v("stock",0)}" /></div>
+        <div><label class="lbl">Rating</label><input id="f-rating" type="number" step="0.1" class="input" style="margin-top:6px" value="${v("rating",4.6)}" /></div>
+      </div>
+      <div style="margin-top:14px"><label class="lbl">Description</label><textarea id="f-desc" class="input" style="margin-top:6px;min-height:70px;resize:vertical">${esc(v("desc"))}</textarea></div>
+      <div id="f-err" style="color:var(--red);font-size:13px;font-weight:600;margin-top:12px;display:none"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:18px" data-act="prod-save">${ed?"Save changes":"Add product"}</button>
+    </div></div>`;
+  }
+  lucide.createIcons();
+}
+
+/* ============================ ACTIONS ============================ */
+function submitAdmin(){
+  const email=document.getElementById("adm-email").value.trim().toLowerCase();
+  const pass=document.getElementById("adm-pass").value;
+  /* NOTE: front-end demo gate only — real authorization must be enforced server-side via Supabase RLS + role check */
+  if(email===ADMIN_EMAIL && pass.length>=4){ state._modal=null; state.adminUser=true; state.view="admin"; renderModal(); render(); }
+  else document.getElementById("adm-err").style.display="block";
+}
+function applyPromo(){
+  const val=(document.getElementById("promo-input").value||"").trim().toUpperCase();
+  state.promo=val;
+  const match=state.promoCodes.find(c=>c.active && c.code.toUpperCase()===val);
+  if(match){ state.applied=match.percent/100; state.appliedCode=match.code; showToast(`Promo ${match.code} applied — ${match.percent}% off`); }
+  else { state.applied=0; state.appliedCode=""; showToast("Invalid or inactive promo code"); }
+  render();
+}
+function placeOrder(){
+  const name=document.getElementById("co-name").value.trim();
+  const phone=document.getElementById("co-phone").value.trim();
+  const email=document.getElementById("co-email").value.trim();
+  const address=document.getElementById("co-address").value.trim();
+  state.co_name=name; state.co_phone=phone; state.co_email=email; state.co_address=address;
+  const err=document.getElementById("co-err");
+  if(!name||!phone||!email||!address){ err.textContent="Please fill in all required fields."; err.style.display="block"; return; }
+  if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){ err.textContent="Please enter a valid email address."; err.style.display="block"; return; }
+  const {subtotal,delivery,discount,total}=cartTotals();
+  const id="OLA-"+Math.floor(20500+Math.random()*9000);
+  const date=new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+  const order={id,cust:name,phone,email,address,items:state.cart.map(i=>({...i})),subtotal,delivery,discount,total,status:"Pending",date};
+  state.lastOrder=order;
+  state.myOrders=[{id,date,total,status:"Pending"},...state.myOrders];
+  state.orders=[{id,cust:name,email,total,status:"Pending",date},...state.orders];
+  state.cart=[]; state.applied=0; state.appliedCode=""; state.promo="";
+  state.view="confirmation"; persist(); render(); window.scrollTo({top:0});
+}
+function saveProduct(){
+  const get=id=>document.getElementById(id).value.trim();
+  const name=get("f-name"), price=Math.round(Number(get("f-price")));
+  const err=document.getElementById("f-err");
+  if(!name||!price||price<=0){ err.textContent="Name and a valid price are required."; err.style.display="block"; return; }
+  const sale=Number(get("f-sale"))||null;
+  if(sale && sale>=price){ err.textContent="Sale price must be below the regular price."; err.style.display="block"; return; }
+  const data={ name, brand:get("f-brand")||"Generic", cat:document.getElementById("f-cat").value, emoji:get("f-emoji")||"📦", price, sale:sale&&sale>0?sale:null, stock:Math.max(0,Math.round(Number(get("f-stock"))||0)), rating:Number(get("f-rating"))||4.6, reviews:0, desc:get("f-desc"), specs:{} };
+  if(state._editId){ state.products=state.products.map(p=>p.id===state._editId?{...p,...data}:p); showToast("Product updated"); }
+  else { const newId=Math.max(0,...state.products.map(p=>p.id))+1; state.products=[...state.products,{id:newId,tag:null,...data}]; showToast("Product added"); }
+  state._modal=null; state._editId=null; persist(); renderModal(); render();
+}
+
+/* ============================ CHARTS ============================ */
+function buildCharts(){
+  charts.forEach(c=>c.destroy()); charts=[];
+  if(typeof Chart==="undefined") return;
+  const dim=state.dark?"#9aa6c2":"#64748b"; const grid=state.dark?"rgba(255,255,255,.06)":"rgba(15,23,42,.07)";
+  const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:"#0F172A",titleColor:"#fff",bodyColor:"#fff",cornerRadius:10,padding:10}}};
+  const rev=document.getElementById("chart-revenue");
+  if(rev){ const ctx=rev.getContext("2d"); const g=ctx.createLinearGradient(0,0,0,260); g.addColorStop(0,"rgba(0,102,255,.5)"); g.addColorStop(1,"rgba(0,102,255,0)");
+    charts.push(new Chart(ctx,{type:"line",data:{labels:MONTHLY.map(m=>m.m),datasets:[{data:MONTHLY.map(m=>m.revenue),borderColor:"#0066FF",backgroundColor:g,borderWidth:3,fill:true,tension:.4,pointRadius:0,pointHoverRadius:5}]},options:{...base,scales:{x:{grid:{display:false},ticks:{color:dim,font:{size:11}}},y:{grid:{color:grid},ticks:{color:dim,font:{size:11}}}}}})); }
+  const top=document.getElementById("chart-top");
+  if(top){ charts.push(new Chart(top.getContext("2d"),{type:"bar",data:{labels:TOP_SELLING.map(t=>t.name),datasets:[{data:TOP_SELLING.map(t=>t.units),backgroundColor:TOP_SELLING.map((_,i)=>i===0?"#FF2D2D":"#0066FF"),borderRadius:7}]},options:{...base,indexAxis:"y",scales:{x:{grid:{color:grid},ticks:{color:dim,font:{size:11}}},y:{grid:{display:false},ticks:{color:dim,font:{size:11}}}}}})); }
+  const ord=document.getElementById("chart-orders");
+  if(ord){ charts.push(new Chart(ord.getContext("2d"),{type:"bar",data:{labels:MONTHLY.map(m=>m.m),datasets:[{data:MONTHLY.map(m=>m.orders),backgroundColor:"#0066FF",borderRadius:7}]},options:{...base,scales:{x:{grid:{display:false},ticks:{color:dim,font:{size:11}}},y:{grid:{color:grid},ticks:{color:dim,font:{size:11}}}}}})); }
+}
+
+/* ============================ RENDER ============================ */
+function render(){
+  const app=document.getElementById("app");
+  app.setAttribute("data-dark",state.dark);
+  let main="";
+  switch(state.view){
+    case "home": main=home(); break;
+    case "shop": main=shop(); break;
+    case "product": main=productDetail(); break;
+    case "cart": main=cartView(); break;
+    case "checkout": main=checkoutView(); break;
+    case "confirmation": main=confirmationView(); break;
+    case "dashboard": main=userDashboard(); break;
+    case "admin": main=state.adminUser?admin():home(); if(!state.adminUser) state.view="home"; break;
+    default: state.view="home"; main=home();
+  }
+  const chrome=state.view!=="admin";
+  app.innerHTML=header()+`<main>${main}</main>`+(chrome?footer():"")+`<a class="whatsapp" href="https://wa.me/2348000000000" target="_blank" rel="noreferrer" title="Chat on WhatsApp"><i data-lucide="message-circle" style="width:26px;height:26px;fill:#fff"></i></a>`;
+  lucide.createIcons();
+  if(state.view==="admin"&&(state.adminPage==="dashboard"||state.adminPage==="analytics")) setTimeout(buildCharts,40);
+}
+
+/* ============================ EVENTS ============================ */
+document.getElementById("app").addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]"); if(!el) return;
+  const act=el.dataset.act; const id=el.dataset.id?Number(el.dataset.id):null;
+  switch(act){
+    case "logo": onLogoClick(); break;
+    case "go": go(el.dataset.view); break;
+    case "open": openProduct(id); break;
+    case "add": addToCart(findProduct(id)); break;
+    case "addpkg": addToCart(state.packages.find(p=>p.id===id)); break;
+    case "wish": toggleWish(id); break;
+    case "cat": state.activeCat=el.dataset.cat; state.view="shop"; window.scrollTo({top:0}); render(); break;
+    case "sort": state.sort=el.dataset.sort; render(); break;
+    case "theme": state.dark=!state.dark; persist(); render(); break;
+    case "subscribe": showToast("Subscribed! Watch your inbox ✦"); break;
+    case "qty": updateQty(id,Number(el.dataset.d)); break;
+    case "remove": removeFromCart(id); break;
+    case "qd-minus": pdQty=Math.max(1,pdQty-1); document.getElementById("pd-qty").textContent=pdQty; break;
+    case "qd-plus": pdQty+=1; document.getElementById("pd-qty").textContent=pdQty; break;
+    case "add-qty": addToCart(findProduct(id),pdQty); pdQty=1; break;
+    case "buy": addToCart(findProduct(id),pdQty); pdQty=1; go("checkout"); break;
+    case "promo": applyPromo(); break;
+    case "placeorder": placeOrder(); break;
+    case "print": window.print(); break;
+    case "dashtab": state.dashTab=el.dataset.tab; render(); break;
+    case "savesettings": showToast("Settings saved ✦"); break;
+    /* admin */
+    case "adminpage": state.adminPage=el.dataset.page; render(); break;
+    case "adminlogout": state.adminUser=false; state.view="home"; render(); break;
+    case "promotab": state.adminPromoTab=el.dataset.tab; render(); break;
+    case "prod-add": state._modal="prod"; state._editId=null; renderModal(); break;
+    case "prod-edit": state._modal="prod"; state._editId=id; renderModal(); break;
+    case "prod-del": if(confirm("Delete this product?")){ state.products=state.products.filter(p=>p.id!==id); persist(); render(); } break;
+    case "setpromo": { const v=Math.round(Number(document.getElementById("pp-"+id).value)); const p=state.products.find(x=>x.id===id); if(!v||v<=0||v>=p.price){ showToast("Enter a promo price below the regular price"); } else { state.products=state.products.map(x=>x.id===id?{...x,sale:v}:x); persist(); showToast(p.name+" promo price set"); render(); } break; }
+    case "clearpromo": state.products=state.products.map(x=>x.id===id?{...x,sale:null}:x); persist(); showToast("Promo price cleared"); render(); break;
+    case "addcode": { const code=(document.getElementById("pc-code").value||"").trim().toUpperCase(); const pct=Math.round(Number(document.getElementById("pc-pct").value)); if(!code||!pct||pct<=0||pct>90){ showToast("Enter a code and 1–90%"); } else if(state.promoCodes.some(x=>x.code.toUpperCase()===code)){ showToast("That code already exists"); } else { state.promoCodes=[...state.promoCodes,{code,percent:pct,active:true}]; persist(); showToast("Promo code "+code+" created"); render(); } break; }
+    case "togglecode": state.promoCodes=state.promoCodes.map(c=>c.code===el.dataset.code?{...c,active:!c.active}:c); persist(); render(); break;
+    case "delcode": state.promoCodes=state.promoCodes.filter(c=>c.code!==el.dataset.code); persist(); render(); break;
+    case "pkgpick": { state.pkg_name=document.getElementById("pkg-name")?.value||state.pkg_name; state.pkg_price=document.getElementById("pkg-price")?.value||state.pkg_price; state.pkgPicks=state.pkgPicks.includes(id)?state.pkgPicks.filter(x=>x!==id):[...state.pkgPicks,id]; render(); break; }
+    case "createpkg": { const name=(document.getElementById("pkg-name").value||"").trim(); const price=Math.round(Number(document.getElementById("pkg-price").value)); if(!name||state.pkgPicks.length<2||!price||price<=0){ showToast("Name it, pick 2+ items, set a price"); } else { const items=state.pkgPicks.map(i=>state.products.find(p=>p.id===i)).filter(Boolean); const pk={id:Date.now(),name,emoji:"🎁",brand:"Bundle",isPackage:true,items:[...state.pkgPicks],price,desc:items.map(i=>i.name).join(" + ")}; state.packages=[...state.packages,pk]; state.pkgPicks=[]; state.pkg_name=""; state.pkg_price=""; persist(); showToast('Package "'+name+'" created'); render(); } break; }
+    case "delpkg": state.packages=state.packages.filter(p=>p.id!==id); persist(); render(); break;
+    case "cycle": { const o=state.orders.find(x=>x.id===el.dataset.id); if(o) o.status=STAGES[(STAGES.indexOf(o.status)+1)%STAGES.length]; persist(); render(); break; }
+    case "report": showToast("Report export — connect Supabase for live data ✦"); break;
+  }
+});
+document.getElementById("app").addEventListener("input",e=>{
+  if(e.target.id==="search-input") state.search=e.target.value;
+  if(e.target.id==="promo-input") state.promo=e.target.value;
+});
+document.getElementById("app").addEventListener("keydown",e=>{
+  if(e.target.id==="search-input"&&e.key==="Enter"){ state.view="shop"; render(); }
+});
+document.getElementById("modal-root").addEventListener("click",e=>{
+  const el=e.target.closest("[data-act]"); if(!el) return;
+  if((el.dataset.act==="modal-close"&&e.target===el)||el.dataset.act==="modal-x"){ state._modal=null; state._editId=null; renderModal(); }
+  if(el.dataset.act==="adm-submit") submitAdmin();
+  if(el.dataset.act==="prod-save") saveProduct();
+});
+document.getElementById("modal-root").addEventListener("keydown",e=>{ if(e.key==="Enter"&&state._modal==="admin") submitAdmin(); });
+
+/* ============================ INIT ============================ */
+render();
+</script>
+</body>
+</html>
